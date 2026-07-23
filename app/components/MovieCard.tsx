@@ -1,20 +1,31 @@
 import Image from "next/image";
-const MovieCard = () => {
+import { Movie } from "../types/Movies";
+type MovieCardProps = {
+  movie: Movie;
+};
+const MovieCard = ({ movie }: MovieCardProps) => {
+  const posterUrl = movie.poster_path
+    ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+    : "/placeholder.png";
   return (
     <div className="w-60 h-96 border my-3 ">
       <Image
-        src="/placeholder.png"
+        src={posterUrl}
         width={192}
         height={288}
         className="mx-auto mt-3 "
-        alt=""
+        alt={movie.title}
       />
       <div className="pl-5 capitalize font-bold">
-        <p className="">title</p>
-        <p className="">year:</p>
+        <p>
+          title:{" "}
+          {movie.title.length > 20
+            ? movie.title.slice(0, 20) + "..."
+            : movie.title}
+        </p>
+        <p>year: {movie.release_date}</p>
         <div className="flex justify-between">
-          <p className="">rating:</p>{" "}
-          <button className="bg-black mr-5">❤️</button>
+          <p>rating: {movie.vote_average}</p>
         </div>
       </div>
     </div>

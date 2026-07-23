@@ -1,9 +1,11 @@
+"use client";
 import SearchBar from "./components/SearchBar";
-import React from "react";
+import React, { JSX } from "react";
 import { Movie } from "./types/Movies";
 import { searchMovie } from "./services/tmdb";
+import MovieCard from "./components/MovieCard";
 export default function Home() {
-    const [movieTitle, SetMovieTitle] = React.useState<string>("");
+  const [movieTitle, SetMovieTitle] = React.useState<string>("");
   const [movies, SetMovies] = React.useState<Movie[]>([]);
   const [error, setError] = React.useState("");
   const [loading, setLoading] = React.useState(false);
@@ -26,6 +28,9 @@ export default function Home() {
       setLoading(false);
     }
   };
+  const movieElement = movies.map(
+    (movie): JSX.Element => <MovieCard key={movie.id} movie={movie} />,
+  );
   return (
     <div className="">
       <SearchBar
@@ -34,6 +39,9 @@ export default function Home() {
         handleSearch={handleSearch}
         loading={loading}
       />
+      <section className="grid grid-cols-4 place-items-center max-h-150 overflow-y-auto my-10">
+        {movieElement}
+      </section>
     </div>
   );
 }
