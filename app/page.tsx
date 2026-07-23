@@ -39,6 +39,7 @@ export default function Home() {
         handleSearch={handleSearch}
         loading={loading}
       />
+      {error && <p>{error}</p>}
       <section className="grid grid-cols-4 place-items-center max-h-150 overflow-y-auto my-10">
         {movieElement}
       </section>
