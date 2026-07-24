@@ -5,8 +5,8 @@ import { Movie } from "./types/Movies";
 import { searchMovie } from "./services/tmdb";
 import MovieCard from "./components/MovieCard";
 export default function Home() {
-  const [movieTitle, SetMovieTitle] = React.useState<string>("");
-  const [movies, SetMovies] = React.useState<Movie[]>([]);
+  const [movieTitle, setMovieTitle] = React.useState<string>("");
+  const [movies, setMovies] = React.useState<Movie[]>([]);
   const [error, setError] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const [hasSearched, setHasSearched] = React.useState(false);
@@ -20,7 +20,7 @@ export default function Home() {
     try {
       setError("");
       const movies = await searchMovie(searchTerm);
-      SetMovies(movies.results);
+      setMovies(movies.results);
       setHasSearched(true);
     } catch (err) {
       console.error(err);
@@ -33,10 +33,10 @@ export default function Home() {
     (movie): JSX.Element => <MovieCard key={movie.id} movie={movie} />,
   );
   return (
-    <div className="">
+    <div>
       <SearchBar
         movieTitle={movieTitle}
-        setMovieTitle={SetMovieTitle}
+        setMovieTitle={setMovieTitle}
         handleSearch={handleSearch}
         loading={loading}
       />
