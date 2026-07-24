@@ -18,14 +18,14 @@ const MovieCard = ({ movie }: MovieCardProps) => {
       />
       <div className="pl-5 capitalize font-bold">
         <p>
-          title:{" "}
+          title:
           {movie.title.length > 20
             ? movie.title.slice(0, 20) + "..."
             : movie.title}
         </p>
-        <p>year: {movie.release_date}</p>
+        <p>year: {movie.release_date || "N/A"} </p>
         <div className="flex justify-between">
-          <p>rating: {movie.vote_average}</p>
+          <p>rating: {movie.vote_average || "N/A"}</p>
         </div>
       </div>
     </div>
