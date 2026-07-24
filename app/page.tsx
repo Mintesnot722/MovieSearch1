@@ -20,7 +20,7 @@ export default function Home() {
     try {
       setError("");
       const movies = await searchMovie(searchTerm);
-      SetMovies(movies);
+      SetMovies(movies.results);
       setHasSearched(true);
     } catch (err) {
       console.error(err);

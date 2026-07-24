@@ -1,7 +1,7 @@
-import type { Movie, SearchResponse } from "@/app/types/Movies";
+import type {SearchResponse } from "@/app/types/Movies";
 const API_KEY = process.env.NEXT_PUBLIC_TMDB_API_KEY;
 
-export const searchMovie = async (title: string): Promise<Movie[]> => {
+export const searchMovie = async (title: string): Promise<SearchResponse> => {
   if (!API_KEY) {
     throw new Error("TMDB API key is missing");
   }
@@ -12,5 +12,5 @@ export const searchMovie = async (title: string): Promise<Movie[]> => {
     throw new Error(`HTTP error: ${res.status}`);
   }
   const data: SearchResponse = await res.json();
-  return data.results ?? [];
+  return data;
 };
