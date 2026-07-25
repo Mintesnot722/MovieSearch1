@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SearchBarProps } from "../types/SearchBarProps";
 
 const SearchBar = ({
@@ -30,6 +31,11 @@ const SearchBar = ({
             Search
           </button>
         </form>
+        <Link href="/favorites">
+          <button className="bg-blue-600 h-10 w-24 rounded ml-1">
+            Favorites
+          </button>
+        </Link>
       </div>
       <hr />
     </>
