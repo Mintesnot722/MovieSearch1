@@ -4,6 +4,7 @@ import React, { JSX } from "react";
 import { Movie } from "./types/Movies";
 import { searchMovie } from "./services/tmdb";
 import MovieCard from "./components/MovieCard";
+import Pagination from "./components/Pagination";
 export default function Home() {
   const [movieTitle, setMovieTitle] = React.useState<string>("");
   const [movies, setMovies] = React.useState<Movie[]>([]);
@@ -23,7 +24,7 @@ export default function Home() {
       setHasSearched(true);
     } catch (err) {
       console.error(err);
-      setError("Failed to fetch movies. Please try again.");
+      setError("");
     } finally {
       setLoading(false);
     }
@@ -38,25 +39,41 @@ export default function Home() {
     setPage(1);
     await fetchMovies(searchTerm, page);
   };
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    fetchMovies(movieTitle, newPage);
+  };
   const movieElement = movies.map(
     (movie): JSX.Element => <MovieCard key={movie.id} movie={movie} />,
   );
   return (
-    <div>
-      <SearchBar
-        movieTitle={movieTitle}
-        setMovieTitle={setMovieTitle}
-        handleSearch={handleSearch}
-        loading={loading}
-      />
-      {loading && <p className="pl-5 pt-5">Loading...</p>}
-      {error && <p>{error}</p>}
-      {hasSearched && !loading && !error && movies.length === 0 && (
-        <p>No movies found.</p>
-      )}
-      <section className="grid grid-cols-4 place-items-center max-h-150 overflow-y-auto my-10">
+    <div className="min-h-screen flex flex-col">
+      <header className="h-[10vh] fixed top-0 left-0 w-full z-50 bg-white shadow-md">
+        <SearchBar
+          movieTitle={movieTitle}
+          setMovieTitle={setMovieTitle}
+          handleSearch={handleSearch}
+          loading={loading}
+        />
+        {loading && <p className="pl-5 pt-5">Loading...</p>}
+        {error && <p>{error}</p>}
+        {hasSearched && !loading && !error && movies.length === 0 && (
+          <p>No movies found.</p>
+        )}
+      </header>
+
+      <main className="h-[85vh] pt-[10vh] grid grid-cols-4 place-items-center max-h-160 overflow-y-auto my-10">
         {movieElement}
-      </section>
+      </main>
+      <footer className="h-[5vh]">
+        {hasSearched && movies.length > 0 && totalPages > 1 && (
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        )}
+      </footer>
     </div>
   );
 }
