@@ -3,6 +3,9 @@ import type { Movie } from "../types/Movies";
 const FAVMOVIES = "favMovie";
 
 export const getFavorites = (): Movie[] => {
+    if (typeof window === "undefined") {
+      return [];
+    }
   const favMovie: Movie[] = JSON.parse(localStorage.getItem(FAVMOVIES) ?? "[]");
 
   return favMovie;
