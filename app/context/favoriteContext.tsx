@@ -17,9 +17,12 @@ export const FavoritesProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const [favorites, setFavorites] = React.useState<Movie[]>(() =>
-    getFavorites(),
-  );
+
+  const [favorites, setFavorites] = React.useState<Movie[]>([]);
+  React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFavorites(getFavorites());
+  }, []);
 
   const addFavorite = (movie: Movie): void => {
     const exists = favorites.some((favorite) => favorite.id === movie.id);
