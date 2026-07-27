@@ -13,6 +13,7 @@ export default function Home() {
   const [hasSearched, setHasSearched] = React.useState(false);
   const [page, setPage] = React.useState(1);
   const [totalPages, setTotalPages] = React.useState(1);
+  const [searchQuery, setSearchQuery] = React.useState("");
 
   const fetchMovies = async (title: string, page: number) => {
     setLoading(true);
@@ -24,7 +25,7 @@ export default function Home() {
       setHasSearched(true);
     } catch (err) {
       console.error(err);
-      setError("");
+      setError("Failed to fetch movies. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -36,12 +37,13 @@ export default function Home() {
       setError("Please enter a movie title.");
       return;
     }
+    setSearchQuery(searchTerm);
     setPage(1);
-    await fetchMovies(searchTerm, page);
+    await fetchMovies(searchTerm, 1);
   };
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
-    fetchMovies(movieTitle, newPage);
+    fetchMovies(searchQuery, newPage);
   };
   const movieElement = movies.map(
     (movie): JSX.Element => <MovieCard key={movie.id} movie={movie} />,
