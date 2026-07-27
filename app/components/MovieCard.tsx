@@ -3,17 +3,13 @@ import { Movie } from "../types/Movies";
 import useFavorites from "../hooks/useFavorite";
 type MovieCardProps = {
   movie: Movie;
-  onRemove?: (movie: Movie) => void;
 };
-const MovieCard = ({ movie, onRemove }: MovieCardProps) => {
+const MovieCard = ({ movie }: MovieCardProps) => {
   const { isFavorite, addFavorite, removeFavorite } = useFavorites();
   const favorites = isFavorite(movie);
   const handleFavorite = (e: React.MouseEvent<HTMLButtonElement>): void => {
     e.preventDefault();
 
-    if (onRemove) {
-      onRemove(movie);
-    }
     if (favorites) {
       removeFavorite(movie);
     } else {
