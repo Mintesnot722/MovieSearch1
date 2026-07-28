@@ -1,9 +1,21 @@
 import Image from "next/image";
 import { Movie } from "../types/Movies";
+import useFavorites from "../hooks/useFavorite";
 type MovieCardProps = {
   movie: Movie;
 };
 const MovieCard = ({ movie }: MovieCardProps) => {
+  const { isFavorite, addFavorite, removeFavorite } = useFavorites();
+  const favorites = isFavorite(movie);
+  const handleFavorite = (e: React.MouseEvent<HTMLButtonElement>): void => {
+    e.preventDefault();
+
+    if (favorites) {
+      removeFavorite(movie);
+    } else {
+      addFavorite(movie);
+    }
+  };
   const posterUrl = movie.poster_path
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
     : "/placeholder.png";
@@ -26,6 +38,9 @@ const MovieCard = ({ movie }: MovieCardProps) => {
         <p>year: {movie.release_date || "N/A"} </p>
         <div className="flex justify-between">
           <p>rating: {movie.vote_average || "N/A"}</p>
+          <button className="bg-black mr-3" onClick={handleFavorite}>
+            {favorites ? "❤️" : "🤍"}
+          </button>
         </div>
       </div>
     </div>
