@@ -20,7 +20,7 @@ const MovieCard = ({ movie }: MovieCardProps) => {
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
     : "/placeholder.png";
   return (
-    <div className="w-60 h-96 border my-3 ">
+    <div className="w-68 h-96 border my-3 ">
       <Image
         src={posterUrl}
         width={192}

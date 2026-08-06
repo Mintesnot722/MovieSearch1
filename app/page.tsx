@@ -50,24 +50,26 @@ export default function Home() {
   );
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="h-[10vh] fixed top-0 left-0 w-full z-50 bg-white shadow-md">
+      <header className="fixed top-0 left-0 w-full z-50 bg-white shadow-md min-h-[10vh] flex items-center justify-center">
         <SearchBar
           movieTitle={movieTitle}
           setMovieTitle={setMovieTitle}
           handleSearch={handleSearch}
           loading={loading}
         />
-        {loading && <p className="pl-5 pt-5">Loading...</p>}
-        {error && <p>{error}</p>}
-        {hasSearched && !loading && !error && movies.length === 0 && (
-          <p>No movies found.</p>
-        )}
+        <div className="absolute top-full left-0 w-full px-4">
+          {loading && <p className="pl-5 pt-5">Loading...</p>}
+          {error && <p>{error}</p>}
+          {hasSearched && !loading && !error && movies.length === 0 && (
+            <p>No movies found.</p>
+          )}
+        </div>
       </header>
 
-      <main className="h-[85vh] pt-[10vh] grid grid-cols-4 place-items-center max-h-160 overflow-y-auto my-10">
+      <main className="flex-1 pt-[12vh] px-4 grid gap-6 place-items-center overflow-y-auto grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {movieElement}
       </main>
-      <footer className="h-[5vh]">
+      <footer className="min-h-[5vh] flex justify-center items-center">
         {hasSearched && movies.length > 0 && totalPages > 1 && (
           <Pagination
             page={page}
