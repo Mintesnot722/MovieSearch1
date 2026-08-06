@@ -13,12 +13,12 @@ const SearchBar = ({
   };
   return (
     <>
-      <div className="flex justify-around items-center h-[10vh] ">
-        <h1 className="text-2xl">Movie search</h1>
-        <form onSubmit={handleSubmit}>
+      <div className="min-h-[10vh] flex flex-col sm:flex-row justify-center sm:justify-around items-center gap-3 px-4 py-3 ">
+        <h1 className="text-xl sm:text-2xl font-semibold">Movie search</h1>
+        <form onSubmit={handleSubmit} className="flex w-full sm:w-auto">
           <input
             type="text"
-            className="h-8 w-64 pl-2 border rounded"
+            className="h-8 flex-1 sm:w-64 pl-2 border rounded-l"
             placeholder="enter a movie title"
             value={movieTitle}
             onChange={(e) => setMovieTitle(e.target.value)}
@@ -26,13 +26,13 @@ const SearchBar = ({
           <button
             type="submit"
             disabled={loading}
-            className="h-8 rounded bg-black text-white w-16"
+            className=" h-8 px-4 rounded-r bg-black text-white"
           >
             Search
           </button>
         </form>
         <Link href="/favorites">
-          <button className="bg-blue-600 h-10 w-24 rounded ml-1">
+          <button className="bg-blue-600 h-8 px-5 rounded text-white flex items-center">
             Favorites
           </button>
         </Link>
